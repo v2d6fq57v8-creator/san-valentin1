@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>San Valentín 💘</title>
+
+  <style>
+    :root{
+      --bg1:#ff4d8d;
+      --bg2:#7c3aed;
+      --bg3:#00d4ff;
+
+      --card: rgba(255,255,255,.14);
+      --stroke: rgba(255,255,255,.22);
+      --text: #ffffff;
+
+      --shadow: 0 24px 80px rgba(0,0,0,.30);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+
+      background:
+        radial-gradient(900px 520px at 15% 15%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(800px 500px at 85% 18%, rgba(255,255,255,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 105%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+
+      overflow:hidden;
+      padding:24px;
+    }
+
+    /* corazones suaves */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.65;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,.16));
+    }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      animation: floatUp linear infinite;
+      user-select:none;
+    }
+    @keyframes floatUp{
+      from { transform: translateY(120vh) rotate(0deg); opacity:0; }
+      12%  { opacity:1; }
+      to   { transform: translateY(-30vh) rotate(360deg); opacity:0; }
+    }
+
+    .card{
+      width:min(720px, 94vw);
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:30px;
+      padding:26px 22px 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      text-align:center;
+      position:relative;
+    }
+
+    .img-wrap{
+      display:flex;
+      justify-content:center;
+      margin:6px 0 14px;
+    }
+
+    /* tu imagen */
+    .cuddle-img{
+      width:min(360px, 78vw);
+      height:auto;
+      display:block;
+      border-radius:22px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.28);
+      filter: drop-shadow(0 18px 40px rgba(0,0,0,.20));
+      animation: cuddleFloat 2.6s ease-in-out infinite;
+      transform-origin:center;
+    }
+    @keyframes cuddleFloat{
+      0%,100% { transform: translateY(0) scale(1) rotate(-.8deg); }
+      50%     { transform: translateY(-10px) scale(1.03) rotate(.8deg); }
+    }
+
+    .topline{
+      font-weight:950;
+      letter-spacing:.2px;
+      font-size:clamp(20px, 3.5vw, 28px);
+      margin:0 0 8px;
+      text-shadow: 0 10px 25px rgba(0,0,0,.22);
+    }
+
+    .question{
+      margin:0 0 12px;
+      font-size:clamp(22px, 4.4vw, 40px);
+      font-weight:1000;
+      line-height:1.12;
+      text-shadow: 0 10px 28px rgba(0,0,0,.25);
+    }
+
+    .sub{
+      margin:0 auto 16px;
+      max-width: 55ch;
+      opacity:.95;
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    .btns{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:8px;
+      position:relative;
+      min-height:52px;
+    }
+
+    button{
+      border:0;
+      padding:12px 18px;
+      border-radius:16px;
+      font-weight:950;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+      user-select:none;
+    }
+    button:active{ transform: scale(.98); }
+
+    .yes{
+      background: linear-gradient(135deg, #34d399, #22c55e);
+      color:#083a21;
+    }
+
+    .no{
+      background: rgba(255,255,255,.16);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.28);
+      position:relative;
+    }
+
+    .result{
+      margin-top:16px;
+      font-size:18px;
+      font-weight:900;
+      display:none;
+      line-height:1.35;
+      text-shadow: 0 10px 26px rgba(0,0,0,.20);
+    }
+
+    .tiny{
+      margin-top:12px;
+      font-size:12px;
+      opacity:.82;
+    }
+
+    .spark{
+      display:inline-block;
+      animation: sparkle 1.6s ease-in-out infinite;
+    }
+    @keyframes sparkle{
+      0%,100%{ transform: translateY(0); opacity:.95; }
+      50%{ transform: translateY(-2px); opacity:1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <div class="img-wrap">
+      <!-- Asegúrate de que este archivo exista en la misma carpeta que index.html -->
+      <img class="cuddle-img" src="disney-gatitos.png" alt="Gatitos abrazados" />
+    </div>
+
+    <h2 class="topline">Mi amor Abil.</h2>
+    <h1 class="question">¿Quieres ser mi san valentín? <span class="spark">💘</span></h1>
+
+    <p class="sub">
+      Prometo cuidarte, elegirte todos los días y hacer de lo simple algo precioso contigo.
+      <span class="spark">✨</span>
+    </p>
+
+    <div class="btns" id="btns">
+      <button class="yes" id="yes">Sí 💖</button>
+      <button class="no" id="no">No 😅</button>
+    </div>
+
+    <div class="result" id="result"></div>
+    <div class="tiny">Guarda con (Ctrl+S) y refresca con (F5).</div>
+  </main>
+
+  <script>
+    // Corazones flotando (más suaves)
+    const hearts = document.getElementById("hearts");
+    const emojis = ["💗","💖","💘","💕","💞","✨","⭐"];
+    const COUNT = 18;
+
+    for(let i=0;i<COUNT;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+
+      h.style.left = Math.random()*100 + "vw";
+      h.style.animationDuration = (7 + Math.random()*7) + "s";
+      h.style.animationDelay = (Math.random()*7) + "s";
+      h.style.fontSize = (14 + Math.random()*18) + "px";
+
+      hearts.appendChild(h);
+    }
+
+    // Botones
+    const yesBtn = document.getElementById("yes");
+    const noBtn  = document.getElementById("no");
+    const btns   = document.getElementById("btns");
+    const result = document.getElementById("result");
+
+    let tries = 0;
+
+    const noTexts = [
+      "¿Segura? 🥺",
+      "Piénsalo bien… 😭",
+      "Yo pongo el postre 😔",
+      "Ay… me duele un poquito 💔",
+      "Ok ok… última oportunidad 👀"
+    ];
+
+    function moveNo(){
+      tries++;
+      noBtn.textContent = noTexts[Math.min(tries-1, noTexts.length-1)];
+
+      // Crece el botón "Sí"
+      const scale = 1 + Math.min(tries * 0.10, 0.8);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // Mover el "No" dentro del contenedor de botones
+      const r = btns.getBoundingClientRect();
+      const padding = 8;
+
+      const maxX = Math.max(padding, r.width - noBtn.offsetWidth - padding);
+      const maxY = Math.max(padding, r.height - noBtn.offsetHeight - padding);
+
+      const x = padding + Math.random() * (maxX - padding);
+      const y = 0 + Math.random() * (maxY);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      result.innerHTML =
+        "AAAA 😭💖<br>" +
+        "Sabía que dirías que sí.<br>" +
+        "Gracias por elegirme… te prometo un amor bonito, tranquilo y real. ✨";
+
+      // Reset del botón No
+      noBtn.style.position = "relative";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.textContent = "No 😅";
+    });
+  </script>
+</body>
+</html>
